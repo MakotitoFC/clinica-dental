@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Mego Zarate — sistema de diseño (estructura inspirada en MaraDental)
+   Marca: #016d94 (marca-600) con su escala de tonalidades.
+   Los neutros (slate) se redefinen a grises azulados suaves.
+   OJO: el azul (#1d4ed8) y el rojo (#dc2626) del odontograma son colores
+   CLÍNICOS de la NTS 150 y NO forman parte de esta paleta.
+   ============================================================ */
+@theme {
+  --font-sans: var(--font-poppins), -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+
+  --color-marca-50: #e6f4f9;
+  --color-marca-100: #c6e6f0;
+  --color-marca-200: #96d0e3;
+  --color-marca-300: #5fb6d2;
+  --color-marca-400: #2d9bc0;
+  --color-marca-500: #0b83ac;
+  --color-marca-600: #016d94;
+  --color-marca-700: #015a7a;
+  --color-marca-800: #014761;
+  --color-marca-900: #013549;
+  --color-marca: #016d94;
+  --color-marca-osc: #015a7a;
+
+  --color-slate-50: #f7f8fa;
+  --color-slate-100: #f1f3f6;
+  --color-slate-200: #edf0f4;
+  --color-slate-300: #d5d8dc;
+  --color-slate-400: #95a5a6;
+  --color-slate-500: #5d6d7e;
+  --color-slate-600: #3a4a5c;
+  --color-slate-700: #2c3e50;
+  --color-slate-800: #212e3d;
+  --color-slate-900: #1a1a2e;
+
+  --color-red-50: #fadbd8;
+  --color-red-600: #e74c3c;
+  --color-red-700: #c0392b;
+  --color-emerald-50: #d5f5e3;
+  --color-emerald-600: #27ae60;
+  --color-emerald-700: #229954;
+  --color-emerald-800: #1b7a43;
+  --color-amber-50: #fcf3cf;
+  --color-amber-600: #f39c12;
+  --color-amber-700: #d4820a;
+  --color-amber-800: #a8650a;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+/* Barras de desplazamiento ocultas en todo el sistema (el scroll sigue funcionando con rueda, touchpad y teclado) */
+::-webkit-scrollbar { display: none; width: 0; height: 0; }
+* { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+@media print {
+  .no-imprimir {
+    display: none !important;
+  }
+}
+
+
+/* ============================================================
+   Modo oscuro (solo en pantalla; los documentos impresos siempre son claros).
+   Se activa con data-tema="oscuro" en <html> (botón del encabezado) y redefine los neutros y las tintas.
+   ============================================================ */
+@media screen {
+  html[data-tema="oscuro"] {
+    color-scheme: dark;
+    --color-slate-50: #0d1620;
+    --color-slate-100: #162231;
+    --color-slate-200: #25344a;
+    --color-slate-300: #33475f;
+    --color-slate-400: #70859a;
+    --color-slate-500: #9db0c2;
+    --color-slate-600: #b6c4d2;
+    --color-slate-700: #cdd8e2;
+    --color-slate-800: #e3eaf1;
+    --color-slate-900: #f3f6f9;
+    --color-marca-50: #0d3140;
+    --color-marca-100: #11455a;
+    --color-red-50: #3b1f22;
+    --color-emerald-50: #14301f;
+    --color-amber-50: #3a3112;
+  }
+  html[data-tema="oscuro"] .bg-white { background-color: #131f2d; }
+  html[data-tema="oscuro"] .text-marca-700,
+  html[data-tema="oscuro"] .text-marca-600 { color: #5fb6d2; }
+  html[data-tema="oscuro"] [class*="bg-slate-900/"] { background-color: rgb(0 0 0 / 0.55); }
+  html[data-tema="oscuro"] input::placeholder,
+  html[data-tema="oscuro"] textarea::placeholder { color: var(--color-slate-400); }
+}
+
+/* Aparición suave (detalle flotante de pacientes) */
+@keyframes aparecer { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.animar-aparecer { animation: aparecer 0.22s ease-out; }
+@media (prefers-reduced-motion: reduce) { .animar-aparecer { animation: none; } }
+
+/* Barra de tiempo de los avisos (toast) */
+@keyframes reducir { from { width: 100%; } to { width: 0; } }
